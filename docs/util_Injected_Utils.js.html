@@ -552,7 +552,9 @@ exports.LoadUtils &#x3D; () &#x3D;&gt; {
                     newsletterJid: chat.id.toJid(),
                     ...(isMedia
                         ? {
-                              mediaMetadata: msg.avParams(),
+                              mediaMetadata: window
+                                  .require('WAWebMediaMetadata')
+                                  .mediaMetadata(msg),
                               mediaHandle: isMedia
                                   ? mediaOptions.mediaHandle
                                   : null,
